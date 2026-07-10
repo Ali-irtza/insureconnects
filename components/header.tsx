@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Home, Car, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Header() {
+  const router = useRouter()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isQuoteDropdownOpen, setIsQuoteDropdownOpen] = useState(false)
@@ -106,46 +108,48 @@ export default function Header() {
                 className="absolute top-full right-0 mt-2 w-72 bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden z-50"
               >
                 {/* Home Insurance Option */}
-                <Link href="/quote/home">
+                <motion.button
+                  whileHover={{ backgroundColor: '#FAFAF8' }}
+                  onClick={() => {
+                    setIsQuoteDropdownOpen(false)
+                    router.push('/quote/home')
+                  }}
+                  className="w-full flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors border-b border-gray-100 text-left hover:bg-[#FAFAF8]"
+                >
                   <motion.div
-                    whileHover={{ backgroundColor: '#FAFAF8' }}
-                    onClick={() => setIsQuoteDropdownOpen(false)}
-                    className="flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors border-b border-gray-100"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-8 h-8 rounded-full bg-[#B8862B]/10 flex items-center justify-center flex-shrink-0"
                   >
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-8 h-8 rounded-full bg-[#B8862B]/10 flex items-center justify-center flex-shrink-0"
-                    >
-                      <Home size={16} className="text-[#B8862B]" />
-                    </motion.div>
-                    <div className="flex-1">
-                      <p className="font-bold text-[#14213D] text-sm">Home Insurance Quote</p>
-                      <p className="text-xs text-[#5B6472]">Get home coverage</p>
-                    </div>
+                    <Home size={16} className="text-[#B8862B]" />
                   </motion.div>
-                </Link>
+                  <div className="flex-1">
+                    <p className="font-bold text-[#14213D] text-sm">Home Insurance Quote</p>
+                    <p className="text-xs text-[#5B6472]">Get home coverage</p>
+                  </div>
+                </motion.button>
 
                 {/* Auto Insurance Option */}
-                <Link href="/quote/auto">
+                <motion.button
+                  whileHover={{ backgroundColor: '#FAFAF8' }}
+                  onClick={() => {
+                    setIsQuoteDropdownOpen(false)
+                    router.push('/quote/auto')
+                  }}
+                  className="w-full flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors text-left hover:bg-[#FAFAF8]"
+                >
                   <motion.div
-                    whileHover={{ backgroundColor: '#FAFAF8' }}
-                    onClick={() => setIsQuoteDropdownOpen(false)}
-                    className="flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.2 }}
+                    className="w-8 h-8 rounded-full bg-[#6B7280]/10 flex items-center justify-center flex-shrink-0"
                   >
-                    <motion.div
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.2 }}
-                      className="w-8 h-8 rounded-full bg-[#6B7280]/10 flex items-center justify-center flex-shrink-0"
-                    >
-                      <Car size={16} className="text-[#6B7280]" />
-                    </motion.div>
-                    <div className="flex-1">
-                      <p className="font-bold text-[#14213D] text-sm">Auto Insurance Quote</p>
-                      <p className="text-xs text-[#5B6472]">Get auto coverage</p>
-                    </div>
+                    <Car size={16} className="text-[#6B7280]" />
                   </motion.div>
-                </Link>
+                  <div className="flex-1">
+                    <p className="font-bold text-[#14213D] text-sm">Auto Insurance Quote</p>
+                    <p className="text-xs text-[#5B6472]">Get auto coverage</p>
+                  </div>
+                </motion.button>
               </motion.div>
             )}
           </AnimatePresence>
@@ -185,37 +189,39 @@ export default function Header() {
 
           {/* Mobile Quote Options */}
           <div className="mt-4 pt-4 border-t border-gray-200 space-y-2">
-            <Link href="/quote/home">
-              <motion.div
-                whileHover={{ backgroundColor: '#FAF9F6' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg cursor-pointer transition-colors"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#B8862B] flex items-center justify-center flex-shrink-0">
-                  <Home size={16} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[#14213D] text-sm">Home Insurance</p>
-                  <p className="text-xs text-[#5B6472]">Get quote</p>
-                </div>
-              </motion.div>
-            </Link>
+            <motion.button
+              whileHover={{ backgroundColor: '#FAF9F6' }}
+              onClick={() => {
+                setIsMobileMenuOpen(false)
+                router.push('/quote/home')
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg cursor-pointer transition-colors text-left hover:bg-[#FAF9F6]"
+            >
+              <div className="w-8 h-8 rounded-lg bg-[#B8862B] flex items-center justify-center flex-shrink-0">
+                <Home size={16} className="text-white" />
+              </div>
+              <div>
+                <p className="font-semibold text-[#14213D] text-sm">Home Insurance</p>
+                <p className="text-xs text-[#5B6472]">Get quote</p>
+              </div>
+            </motion.button>
 
-            <Link href="/quote/auto">
-              <motion.div
-                whileHover={{ backgroundColor: '#FAF9F6' }}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg cursor-pointer transition-colors"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#6B7280] flex items-center justify-center flex-shrink-0">
-                  <Car size={16} className="text-white" />
-                </div>
-                <div>
-                  <p className="font-semibold text-[#14213D] text-sm">Auto Insurance</p>
-                  <p className="text-xs text-[#5B6472]">Get quote</p>
-                </div>
-              </motion.div>
-            </Link>
+            <motion.button
+              whileHover={{ backgroundColor: '#FAF9F6' }}
+              onClick={() => {
+                setIsMobileMenuOpen(false)
+                router.push('/quote/auto')
+              }}
+              className="w-full flex items-center gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg cursor-pointer transition-colors text-left hover:bg-[#FAF9F6]"
+            >
+              <div className="w-8 h-8 rounded-lg bg-[#6B7280] flex items-center justify-center flex-shrink-0">
+                <Car size={16} className="text-white" />
+              </div>
+              <div>
+                <p className="font-semibold text-[#14213D] text-sm">Auto Insurance</p>
+                <p className="text-xs text-[#5B6472]">Get quote</p>
+              </div>
+            </motion.button>
           </div>
         </nav>
       </motion.div>
