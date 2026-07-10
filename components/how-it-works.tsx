@@ -7,27 +7,34 @@ const steps = [
     number: '01',
     title: 'Choose Your Insurance Type',
     description: 'Select Home or Auto insurance to get started.',
-    position: 'left',
   },
   {
     number: '02',
     title: 'Fill In Your Information',
     description: 'Answer a few quick questions about your property or vehicle.',
-    position: 'right',
   },
   {
     number: '03',
     title: 'Submit Your Info',
     description: 'Your details are securely submitted in just a few clicks.',
-    position: 'left',
   },
   {
     number: '04',
     title: "We'll Contact You Within 24 Hours",
     description: 'A licensed agent will reach out to help you find the right coverage.',
-    position: 'right',
   },
 ]
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+}
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -61,38 +68,40 @@ export default function HowItWorks() {
           </p>
         </motion.div>
 
-        {/* Zigzag Timeline */}
-        <div className="relative">
-          {/* Vertical Center Line */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#B8862B] via-[#B8862B] to-transparent transform -translate-x-1/2" />
+        {/* Cards Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
+        >
+          {steps.map((step, index) => (
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              whileHover={{ y: -8, boxShadow: '0 12px 24px rgba(0, 0, 0, 0.1)' }}
+              className="bg-white border border-gray-200 rounded-lg p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow"
+            >
+              {/* Step Number */}
+              <div className="mb-4">
+                <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#B8862B] text-white font-bold text-lg">
+                  {step.number}
+                </span>
+              </div>
 
-          {/* Steps */}
-          <div className="space-y-12 md:space-y-20">
-            {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={itemVariants}
-                className={`flex ${step.position === 'left' ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 md:gap-12 items-start md:items-center`}
-              >
-                {/* Content */}
-                <div className={`flex-1 ${step.position === 'left' ? 'md:text-left' : 'md:text-right'}`}>
-                  <h3 className="text-2xl md:text-3xl font-bold text-[#14213D] mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-lg text-[#5B6472] leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
+              {/* Title */}
+              <h3 className="text-xl md:text-2xl font-bold text-[#14213D] mb-3">
+                {step.title}
+              </h3>
 
-                {/* Spacer for alternating layout */}
-                <div className="hidden md:block flex-1" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
+              {/* Description */}
+              <p className="text-[#5B6472] leading-relaxed">
+                {step.description}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
