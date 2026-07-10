@@ -10,7 +10,7 @@ type HeroState = 'home' | 'auto'
 const CYCLE_DURATION = 6000 // 6 seconds per state
 const IMAGE_URLS = {
   home: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&h=900&fit=crop',
-  auto: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&h=900&fit=crop',
+  auto: '/images/car-auto-insurance.jpg',
 }
 
 const CONTENT = {
@@ -28,7 +28,7 @@ const CONTENT = {
     subheadline: 'Full-spectrum auto coverage that moves as fast as you do.',
     ctaText: 'GET AUTO QUOTE',
     ctaLink: '/quote/auto',
-    accentColor: '#2F6E51', // Green
+    accentColor: '#4FA8D8', // Sky Blue
   },
 }
 
@@ -81,12 +81,13 @@ export default function HeroSection() {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ duration: 1.2 }}
-          className="absolute inset-0 h-[80vh] md:h-[90vh] w-full"
+          className="absolute inset-0 h-[85vh] md:h-screen w-full"
         >
           <img
             src={imageUrl}
             alt={state === 'home' ? 'Home Insurance' : 'Auto Insurance'}
             className="w-full h-full object-cover"
+            loading="eager"
           />
 
           {/* Dark gradient overlay - heavier on left */}
@@ -95,7 +96,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       {/* Content Container */}
-      <div className="relative h-[80vh] md:h-[90vh] flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="relative h-[85vh] md:h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
         {/* Tab Switcher */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -128,7 +129,7 @@ export default function HeroSection() {
                   backgroundColor:
                     tab === 'home'
                       ? '#B8862B'
-                      : '#2F6E51',
+                      : '#4FA8D8',
                 }}
                 transition={{ duration: 0.4 }}
                 className="absolute bottom-0 left-0 right-0 h-1 origin-left"
@@ -219,54 +220,49 @@ export default function HeroSection() {
 
         {/* Progress Indicator - Desktop */}
         <div className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col gap-6">
-          {(['home', 'auto'] as const).map((dot, index) => (
-            <div key={dot} className="relative">
-              {/* Outer circle with progress ring */}
-              <motion.svg
-                className="absolute -inset-3"
-                width="32"
-                height="32"
-                viewBox="0 0 32 32"
-              >
-                <motion.circle
-                  cx="16"
-                  cy="16"
-                  r="14"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.2)"
-                  strokeWidth="1"
-                />
-                <motion.circle
-                  cx="16"
-                  cy="16"
-                  r="14"
-                  fill="none"
-                  stroke={currentContent.accentColor}
-                  strokeWidth="1.5"
-                  strokeDasharray={`${2 * Math.PI * 14}`}
-                  strokeDashoffset={state === dot ? `${2 * Math.PI * 14 * (1 - progress / 100)}` : 0}
-                  animate={{
-                    strokeDashoffset:
-                      state === dot
-                        ? `${2 * Math.PI * 14 * (1 - progress / 100)}`
-                        : 0,
-                  }}
-                  transition={{ ease: 'linear' }}
-                />
-              </motion.svg>
+          {(['home', 'auto'] as const).map((dot, index) => {
+            const circumference = 2 * Math.PI * 14
+            const offset = circumference * (1 - progress / 100)
+            return (
+              <div key={dot} className="relative">
+                {/* Outer circle with progress ring */}
+                <svg className="absolute -inset-3" width="32" height="32" viewBox="0 0 32 32">
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r="14"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.2)"
+                    strokeWidth="1"
+                  />
+                  {state === dot && (
+                    <motion.circle
+                      cx="16"
+                      cy="16"
+                      r="14"
+                      fill="none"
+                      stroke={currentContent.accentColor}
+                      strokeWidth="1.5"
+                      strokeDasharray={circumference}
+                      strokeDashoffset={offset}
+                      transition={{ ease: 'linear' }}
+                    />
+                  )}
+                </svg>
 
-              {/* Inner dot */}
-              <motion.div
-                animate={{
-                  backgroundColor:
-                    state === dot ? currentContent.accentColor : 'rgba(255, 255, 255, 0.3)',
-                  scale: state === dot ? 1 : 0.7,
-                }}
-                transition={{ duration: 0.3 }}
-                className="w-2 h-2 rounded-full"
-              />
-            </div>
-          ))}
+                {/* Inner dot */}
+                <motion.div
+                  animate={{
+                    backgroundColor:
+                      state === dot ? currentContent.accentColor : 'rgba(255, 255, 255, 0.3)',
+                    scale: state === dot ? 1 : 0.7,
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className="w-2 h-2 rounded-full"
+                />
+              </div>
+            )
+          })}
         </div>
 
         {/* Progress Indicator - Mobile */}
