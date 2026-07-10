@@ -94,24 +94,28 @@ export default function Header() {
           <AnimatePresence>
             {isQuoteDropdownOpen && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: -8 }}
+                initial={{ opacity: 0, scale: 0.95, y: -4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="absolute top-full right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden z-50"
+                exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                transition={{ duration: 0.15 }}
+                className="absolute top-full right-0 mt-2 w-72 bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden z-50"
               >
                 {/* Home Insurance Option */}
                 <Link href="/quote/home">
                   <motion.div
-                    whileHover={{ backgroundColor: '#FAF9F6' }}
+                    whileHover={{ backgroundColor: '#FAFAF8' }}
                     onClick={() => setIsQuoteDropdownOpen(false)}
-                    className="flex items-center gap-4 px-4 py-3 cursor-pointer transition-colors border-b border-gray-100"
+                    className="flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors border-b border-gray-100"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#B8862B] flex items-center justify-center flex-shrink-0">
-                      <Home size={20} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#14213D] text-sm">Home Insurance Quote</p>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
+                      className="w-8 h-8 rounded-full bg-[#B8862B]/10 flex items-center justify-center flex-shrink-0"
+                    >
+                      <Home size={16} className="text-[#B8862B]" />
+                    </motion.div>
+                    <div className="flex-1">
+                      <p className="font-bold text-[#14213D] text-sm">Home Insurance Quote</p>
                       <p className="text-xs text-[#5B6472]">Get home coverage</p>
                     </div>
                   </motion.div>
@@ -120,15 +124,19 @@ export default function Header() {
                 {/* Auto Insurance Option */}
                 <Link href="/quote/auto">
                   <motion.div
-                    whileHover={{ backgroundColor: '#FAF9F6' }}
+                    whileHover={{ backgroundColor: '#FAFAF8' }}
                     onClick={() => setIsQuoteDropdownOpen(false)}
-                    className="flex items-center gap-4 px-4 py-3 cursor-pointer transition-colors"
+                    className="flex items-center gap-3 px-5 py-4 cursor-pointer transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-[#6B7280] flex items-center justify-center flex-shrink-0">
-                      <Car size={20} className="text-white" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-[#14213D] text-sm">Auto Insurance Quote</p>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
+                      className="w-8 h-8 rounded-full bg-[#6B7280]/10 flex items-center justify-center flex-shrink-0"
+                    >
+                      <Car size={16} className="text-[#6B7280]" />
+                    </motion.div>
+                    <div className="flex-1">
+                      <p className="font-bold text-[#14213D] text-sm">Auto Insurance Quote</p>
                       <p className="text-xs text-[#5B6472]">Get auto coverage</p>
                     </div>
                   </motion.div>
