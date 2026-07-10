@@ -102,7 +102,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-8 md:mb-12 flex gap-8 md:gap-16 w-full"
+          className="mb-8 md:mb-12 flex gap-4 sm:gap-8 md:gap-12 lg:gap-16 w-full flex-wrap"
         >
           {(['home', 'auto'] as const).map((tab) => (
             <button
@@ -113,10 +113,9 @@ export default function HeroSection() {
               <motion.span
                 animate={{
                   color: state === tab ? '#FFFFFF' : 'rgba(255, 255, 255, 0.4)',
-                  fontSize: state === tab ? '1.125rem' : '1rem',
                 }}
                 transition={{ duration: 0.4 }}
-                className="font-bold uppercase tracking-widest"
+                className="text-xs sm:text-sm md:text-base lg:text-lg font-bold uppercase tracking-wider md:tracking-widest whitespace-nowrap"
               >
                 {tab === 'home' ? 'HOME INSURANCE' : 'AUTO INSURANCE'}
               </motion.span>
