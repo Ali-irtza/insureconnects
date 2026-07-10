@@ -145,7 +145,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-xs md:text-sm font-semibold tracking-widest uppercase mb-4 md:mb-6"
+            className="text-xs md:text-sm font-semibold tracking-widest uppercase mb-2 md:mb-3"
             style={{ color: currentContent.accentColor }}
           >
             {currentContent.eyebrow}
@@ -160,7 +160,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white mb-4 md:mb-6 max-w-3xl text-left text-balance"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white mb-3 md:mb-4 max-w-2xl md:max-w-3xl text-left leading-tight"
           >
             {currentContent.headline}
           </motion.h1>
@@ -174,7 +174,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="text-lg md:text-xl text-white/70 max-w-xl text-left mb-8 md:mb-12 text-balance"
+            className="text-base md:text-lg text-white/70 max-w-md md:max-w-lg text-left mb-6 md:mb-8 leading-relaxed"
           >
             {currentContent.subheadline}
           </motion.p>
