@@ -10,7 +10,7 @@ type HeroState = 'home' | 'auto'
 const CYCLE_DURATION = 6000 // 6 seconds per state
 const IMAGE_URLS = {
   home: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&h=900&fit=crop',
-  auto: '/images/car-auto-insurance.jpg',
+  auto: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/victor-furtuna-0mchrVHAYzg-unsplash-n5YFnb16vFImj1lwj9YTWUb7jcEr2V.jpg',
 }
 
 const CONTENT = {
@@ -88,21 +88,22 @@ export default function HeroSection() {
             alt={state === 'home' ? 'Home Insurance' : 'Auto Insurance'}
             className="w-full h-full object-cover"
             loading="eager"
+            decoding="async"
           />
 
-          {/* Dark gradient overlay - heavier on left */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#14213D]/70 via-[#14213D]/60 to-transparent" />
+          {/* Dark gradient overlay - heavier on left for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#14213D]/85 via-[#14213D]/70 to-transparent" />
         </motion.div>
       </AnimatePresence>
 
       {/* Content Container */}
-      <div className="relative h-[85vh] md:h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="relative h-[85vh] md:h-screen flex flex-col items-start justify-center px-4 sm:px-6 lg:px-12 max-w-2xl">
         {/* Tab Switcher */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-8 md:mb-12 flex gap-8 md:gap-16"
+          className="mb-8 md:mb-12 flex gap-8 md:gap-16 w-full"
         >
           {(['home', 'auto'] as const).map((tab) => (
             <button
@@ -161,7 +162,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white mb-4 md:mb-6 max-w-4xl text-center text-balance"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white mb-4 md:mb-6 max-w-3xl text-left text-balance"
           >
             {currentContent.headline}
           </motion.h1>
@@ -175,7 +176,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="text-lg md:text-xl text-white/70 max-w-2xl text-center mb-8 md:mb-12 text-balance"
+            className="text-lg md:text-xl text-white/70 max-w-xl text-left mb-8 md:mb-12 text-balance"
           >
             {currentContent.subheadline}
           </motion.p>
@@ -189,14 +190,14 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full sm:w-auto"
+            className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full sm:w-auto justify-start"
           >
             <Link href={currentContent.ctaLink}>
               <motion.button
                 animate={{ backgroundColor: currentContent.accentColor }}
                 transition={{ duration: 0.5 }}
                 whileHover={{ y: -4, boxShadow: '0 12px 24px rgba(0, 0, 0, 0.3)' }}
-                className="px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-wider text-sm md:text-base text-[#14213D] rounded-lg w-full sm:w-auto"
+                className="px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-wider text-sm md:text-base text-[#14213D] rounded-lg w-full sm:w-max"
               >
                 {currentContent.ctaText}
               </motion.button>
@@ -204,7 +205,7 @@ export default function HeroSection() {
 
             <motion.a
               href="#learn-more"
-              className="flex items-center justify-center gap-2 text-white font-semibold uppercase tracking-wider text-sm md:text-base px-6 md:px-8 py-3 md:py-4 w-full sm:w-auto"
+              className="flex items-center justify-center sm:justify-start gap-2 text-white font-semibold uppercase tracking-wider text-sm md:text-base px-6 md:px-8 py-3 md:py-4 w-full sm:w-auto"
               whileHover={{ x: 4 }}
             >
               Learn More

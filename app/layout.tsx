@@ -40,6 +40,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/victor-furtuna-0mchrVHAYzg-unsplash-n5YFnb16vFImj1lwj9YTWUb7jcEr2V.jpg"
+        />
+      </head>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
