@@ -40,7 +40,7 @@ const itemVariants = {
 
 export default function HowItWorks() {
   return (
-    <section className="w-full bg-[#14213D] py-24 md:py-32 px-4 sm:px-6 lg:px-8">
+    <section className="w-full bg-white py-24 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -53,10 +53,10 @@ export default function HowItWorks() {
           <p className="text-[#B8862B] font-semibold uppercase tracking-wider text-sm mb-4">
             Our Process
           </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#14213D] mb-6">
             How We Work
           </h2>
-          <p className="text-lg text-[#4FA8D8] max-w-3xl mx-auto">
+          <p className="text-lg text-black max-w-3xl mx-auto">
             A collaborative four-step journey from initial vision to final reveal, ensuring every detail reflects your unique story.
           </p>
         </motion.div>
@@ -79,21 +79,13 @@ export default function HowItWorks() {
               >
                 {/* Content */}
                 <div className={`flex-1 ${step.position === 'left' ? 'md:text-right' : 'md:text-left'}`}>
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                  <h3 className="text-2xl md:text-3xl font-bold text-[#14213D] mb-3">
                     {step.title}
                   </h3>
-                  <p className="text-lg text-[#4FA8D8] leading-relaxed">
+                  <p className="text-lg text-[#5B6472] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
-
-                {/* Gold Badge */}
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  className="flex-shrink-0 flex items-center justify-center w-16 h-16 rounded-full bg-[#B8862B] text-white font-bold text-2xl shadow-lg"
-                >
-                  {step.number}
-                </motion.div>
 
                 {/* Spacer for alternating layout */}
                 <div className="hidden md:block flex-1" />
