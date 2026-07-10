@@ -12,6 +12,8 @@ export default function HomeQuotePage() {
     lastName: '',
     dateOfBirth: '',
     fullAddress: '',
+    state: '',
+    zipCode: '',
     homeType: 'primary',
     currentInsurer: '',
     purchaseTime: 'over60',
@@ -31,6 +33,10 @@ export default function HomeQuotePage() {
     if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required'
     if (!formData.dateOfBirth) newErrors.dateOfBirth = 'Date of birth is required'
     if (!formData.fullAddress.trim()) newErrors.fullAddress = 'Address is required'
+    if (!formData.state) newErrors.state = 'State is required'
+    if (!formData.zipCode.trim()) newErrors.zipCode = 'Zip code is required'
+    else if (!/^\d{5}(-\d{4})?$/.test(formData.zipCode.replace(/\s/g, '')))
+      newErrors.zipCode = 'Enter a valid zip code'
     if (!formData.phone.trim()) newErrors.phone = 'Phone number is required'
     else if (!/^\d{10,}$/.test(formData.phone.replace(/\D/g, ''))) 
       newErrors.phone = 'Enter a valid phone number'
