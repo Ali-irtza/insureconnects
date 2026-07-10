@@ -221,7 +221,7 @@ export default function Header() {
             </motion.button>
           </div>
         </nav>
-      </div>
+      </motion.div>
     </header>
   )
 }
