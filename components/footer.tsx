@@ -9,23 +9,9 @@ const footerLinks = {
     { label: 'Auto Insurance', href: '/quote/auto' },
     { label: 'Get Quote', href: '/#' },
   ],
-  Company: [
-    { label: 'About Us', href: '#about' },
-    { label: 'Our Team', href: '#team' },
-    { label: 'Careers', href: '#careers' },
-    { label: 'Press', href: '#press' },
-  ],
   Legal: [
     { label: 'Privacy Policy', href: '#privacy' },
     { label: 'Terms of Service', href: '#terms' },
-    { label: 'Cookie Policy', href: '#cookies' },
-    { label: 'Compliance', href: '#compliance' },
-  ],
-  Support: [
-    { label: 'Help Center', href: '#help' },
-    { label: 'Contact Us', href: '#contact' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Claims', href: '#claims' },
   ],
 }
 
@@ -36,7 +22,7 @@ export default function Footer() {
       <div className="px-4 sm:px-6 lg:px-8 py-16 md:py-24">
         <div className="max-w-7xl mx-auto">
           {/* Footer Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-12 mb-16 md:mb-20">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-16 md:mb-20">
             {/* Brand Column */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}

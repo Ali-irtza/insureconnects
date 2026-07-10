@@ -54,14 +54,14 @@ export default function ContactSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="flex flex-col items-center text-center"
           >
-            <div className="w-16 h-16 rounded-full bg-[#4FA8D8]/10 flex items-center justify-center mb-6">
-              <Mail className="w-8 h-8 text-[#4FA8D8]" />
+            <div className="w-16 h-16 rounded-full bg-[#6B7280]/10 flex items-center justify-center mb-6">
+              <Mail className="w-8 h-8 text-[#6B7280]" />
             </div>
             <h3 className="text-xl font-bold text-[#14213D] mb-2">Email</h3>
             <p className="text-[#5B6472] mb-3">We respond quickly</p>
             <a
               href="mailto:support@insureconnects.com"
-              className="text-lg font-semibold text-[#4FA8D8] hover:text-[#14213D] transition-colors"
+              className="text-lg font-semibold text-[#6B7280] hover:text-[#14213D] transition-colors"
             >
               support@insureconnects.com
             </a>

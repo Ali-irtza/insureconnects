@@ -23,8 +23,8 @@ const insuranceTypes = [
     id: 'auto',
     title: 'Auto Insurance',
     icon: Car,
-    accentColor: '#4FA8D8',
-    buttonBg: '#4FA8D8',
+    accentColor: '#6B7280',
+    buttonBg: '#6B7280',
     coverage: [
       'Get matched with licensed agents in your area',
       'Compare rates for the coverage you need',

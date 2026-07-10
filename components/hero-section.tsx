@@ -27,7 +27,7 @@ const CONTENT = {
     subheadline: 'Full-spectrum auto coverage that moves as fast as you do.',
     ctaText: 'GET AUTO QUOTE',
     ctaLink: '/quote/auto',
-    accentColor: '#4FA8D8', // Sky Blue
+    accentColor: '#6B7280', // Gray
   },
 }
 
@@ -128,7 +128,7 @@ export default function HeroSection() {
                   backgroundColor:
                     tab === 'home'
                       ? '#B8862B'
-                      : '#4FA8D8',
+                      : '#6B7280',
                 }}
                 transition={{ duration: 0.4 }}
                 className="absolute bottom-0 left-0 right-0 h-1 origin-left"

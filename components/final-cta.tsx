@@ -14,7 +14,7 @@ export default function FinalCTA() {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-8 md:mb-12 h-1 max-w-32 mx-auto bg-gradient-to-r from-[#B8862B] via-[#4FA8D8] to-[#B8862B]"
+          className="mb-8 md:mb-12 h-1 max-w-32 mx-auto bg-gradient-to-r from-[#B8862B] via-[#6B7280] to-[#B8862B]"
         />
 
         {/* Heading */}
@@ -65,9 +65,9 @@ export default function FinalCTA() {
 
           <Link href="/quote/auto">
             <motion.button
-              whileHover={{ y: -4, boxShadow: '0 12px 24px rgba(79, 168, 216, 0.3)' }}
+              whileHover={{ y: -4, boxShadow: '0 12px 24px rgba(107, 114, 128, 0.3)' }}
               whileTap={{ y: 0 }}
-              className="px-8 md:px-12 py-4 md:py-5 bg-[#4FA8D8] text-white font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 group transition-all duration-300 w-full sm:w-auto"
+              className="px-8 md:px-12 py-4 md:py-5 bg-[#6B7280] text-white font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 group transition-all duration-300 w-full sm:w-auto"
             >
               Get Auto Quote
               <motion.span
@@ -86,7 +86,7 @@ export default function FinalCTA() {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="mt-12 md:mt-16 h-1 max-w-32 mx-auto bg-gradient-to-r from-[#B8862B] via-[#4FA8D8] to-[#B8862B]"
+          className="mt-12 md:mt-16 h-1 max-w-32 mx-auto bg-gradient-to-r from-[#B8862B] via-[#6B7280] to-[#B8862B]"
         />
       </div>
     </section>
