@@ -1,121 +1,124 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { MousePointerClick, ClipboardEdit, Send, PhoneCall } from 'lucide-react'
 
 const steps = [
   {
-    number: '01',
-    title: 'Design',
-    description: 'Our team develops detailed concept boards, floor plans, 3D renderings, and material palettes that bring your vision to life before any work begins.',
-    position: 'left',
+    number: 1,
+    title: 'Choose Your Insurance Type',
+    description: 'Select Home or Auto insurance to get started.',
+    icon: MousePointerClick,
   },
   {
-    number: '02',
-    title: 'Consult',
-    description: 'We begin with an in-depth conversation to understand your vision, lifestyle, and goals. This discovery phase shapes every decision that follows.',
-    position: 'right',
+    number: 2,
+    title: 'Fill In Your Information',
+    description: 'Answer a few quick questions about your property or vehicle.',
+    icon: ClipboardEdit,
   },
   {
-    number: '03',
-    title: 'Execute',
-    description: 'We manage the entire implementation process, coordinating with artisans, contractors, and suppliers to deliver a flawless final result.',
-    position: 'left',
+    number: 3,
+    title: 'Submit Your Info',
+    description: 'Your details are securely submitted in just a few clicks.',
+    icon: Send,
   },
   {
-    number: '04',
-    title: 'Refine',
-    description: 'Through iterative reviews and collaborative feedback sessions, we fine-tune every element until the design perfectly captures your aesthetic.',
-    position: 'right',
+    number: 4,
+    title: "We'll Contact You Within 24 Hours",
+    description: 'A licensed agent will reach out to help you find the right coverage.',
+    icon: PhoneCall,
   },
 ]
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: 'easeOut',
+    },
+  },
+}
+
 export default function HowItWorks() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
-    },
-  }
-
   return (
-    <section className="bg-[#14213D] py-24 md:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
+    <section className="w-full bg-[#FAF9F6] py-24 md:py-32">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-20 md:mb-32 text-center"
+          className="text-center mb-16 md:mb-24"
         >
-          <span className="text-[#B8862B] font-semibold text-sm md:text-base uppercase tracking-widest block mb-4">
-            Our Process
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            How We Work
+          <p className="text-[#B8862B] font-semibold uppercase tracking-wider text-sm mb-4">
+            The Process
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold text-[#14213D] mb-6">
+            How It Works
           </h2>
-          <p className="text-lg md:text-xl text-[#4FA8D8] max-w-2xl mx-auto leading-relaxed">
-            A collaborative four-step journey from initial vision to final reveal, ensuring every detail reflects your unique story.
+          <p className="text-lg text-[#5B6472] max-w-2xl mx-auto">
+            A simple, transparent process designed to get you the right coverage quickly and easily.
           </p>
         </motion.div>
 
-        {/* Timeline */}
+        {/* Steps Grid - 4 columns on desktop, stacked on mobile */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="relative"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
         >
-          {/* Vertical Center Line */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#B8862B] via-[#B8862B] to-transparent transform -translate-x-1/2" />
-
-          {/* Steps */}
-          <div className="space-y-12 md:space-y-20">
-            {steps.map((step, index) => (
+          {steps.map((step) => {
+            const Icon = step.icon
+            return (
               <motion.div
-                key={index}
+                key={step.number}
                 variants={itemVariants}
-                className={`flex ${step.position === 'left' ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 md:gap-12 items-start md:items-center`}
+                className="flex flex-col items-center md:items-start text-center md:text-left"
               >
-                {/* Content */}
-                <div className={`flex-1 ${step.position === 'left' ? 'md:text-right' : 'md:text-left'}`}>
-                  <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                    {step.title}
-                  </h3>
-                  <p className="text-lg text-[#4FA8D8] leading-relaxed max-w-sm">
-                    {step.description}
-                  </p>
-                </div>
-
-                {/* Badge */}
-                <div className="flex-shrink-0 flex justify-center md:flex-col md:items-center">
-                  <motion.div
-                    whileHover={{ scale: 1.1 }}
-                    className="flex items-center justify-center w-20 h-20 rounded-full bg-[#B8862B] text-white font-bold text-2xl shadow-lg"
-                  >
+                {/* Numbered Circle */}
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  className="w-16 h-16 rounded-full bg-[#14213D] flex items-center justify-center mb-6 flex-shrink-0 hover:shadow-lg transition-shadow"
+                >
+                  <span className="text-white font-bold text-xl">
                     {step.number}
-                  </motion.div>
+                  </span>
+                </motion.div>
+
+                {/* Icon */}
+                <div className="mb-4">
+                  <Icon size={32} className="text-[#B8862B] mx-auto md:mx-0" />
                 </div>
 
-                {/* Spacer for alternating layout */}
-                <div className="hidden md:block flex-1" />
+                {/* Title */}
+                <h3 className="text-xl font-bold text-[#14213D] mb-3">
+                  {step.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-[#5B6472] leading-relaxed">
+                  {step.description}
+                </p>
               </motion.div>
-            ))}
-          </div>
+            )
+          })}
         </motion.div>
       </div>
     </section>
