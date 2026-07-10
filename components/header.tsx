@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Home, Car } from 'lucide-react'
+import { Menu, X, Home, Car, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Header() {
@@ -84,10 +84,15 @@ export default function Header() {
         <div className="hidden md:block relative" ref={dropdownRef}>
           <motion.button
             onClick={() => setIsQuoteDropdownOpen(!isQuoteDropdownOpen)}
-            whileHover={{ backgroundColor: '#B8862B', color: 'white' }}
-            className="px-6 py-2.5 bg-[#B8862B] text-white font-semibold uppercase text-sm tracking-wider rounded-lg transition-colors"
+            className="px-6 py-2.5 bg-white border-2 border-[#B8862B] text-[#B8862B] font-semibold text-sm rounded-lg transition-all duration-200 flex items-center gap-2 hover:bg-gradient-to-r hover:from-[#B8862B] hover:to-[#9A6F1F] hover:text-white hover:shadow-md hover:border-[#9A6F1F]"
           >
             Get a Free Quote
+            <motion.div
+              animate={{ rotate: isQuoteDropdownOpen ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ChevronDown size={16} />
+            </motion.div>
           </motion.button>
 
           {/* Dropdown Menu */}
