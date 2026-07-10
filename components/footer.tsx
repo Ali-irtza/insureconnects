@@ -30,12 +30,6 @@ const footerLinks = {
   ],
 }
 
-const socialLinks = [
-  { label: 'Facebook', href: '#facebook' },
-  { label: 'Twitter', href: '#twitter' },
-  { label: 'LinkedIn', href: '#linkedin' },
-]
-
 export default function Footer() {
   return (
     <footer className="bg-[#14213D] text-white">
@@ -112,38 +106,18 @@ export default function Footer() {
           />
 
           {/* Bottom Section */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
             {/* Copyright */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-white/60 text-sm text-center md:text-left"
-            >
+            <p className="text-white/60 text-sm">
               &copy; 2024 InsureConnects. All rights reserved.
-            </motion.p>
-
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="flex gap-6"
-            >
-              {socialLinks.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  className="text-white/70 hover:text-[#B8862B] transition-colors text-sm font-semibold"
-                  aria-label={social.label}
-                >
-                  {social.label}
-                </Link>
-              ))}
-            </motion.div>
-          </div>
+            </p>
+          </motion.div>
         </div>
       </div>
     </footer>

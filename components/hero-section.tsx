@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 type HeroState = 'home' | 'auto'
@@ -182,7 +181,7 @@ export default function HeroSection() {
           </motion.p>
         </AnimatePresence>
 
-        {/* CTA Row */}
+        {/* CTA Button */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`cta-${state}`}
@@ -190,32 +189,17 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="flex flex-col sm:flex-row gap-4 md:gap-6 w-full sm:w-auto justify-start"
           >
             <Link href={currentContent.ctaLink}>
               <motion.button
                 animate={{ backgroundColor: currentContent.accentColor }}
                 transition={{ duration: 0.5 }}
                 whileHover={{ y: -4, boxShadow: '0 12px 24px rgba(0, 0, 0, 0.3)' }}
-                className="px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-wider text-sm md:text-base text-[#14213D] rounded-lg w-full sm:w-max"
+                className="px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-wider text-sm md:text-base text-[#14213D] rounded-lg"
               >
                 {currentContent.ctaText}
               </motion.button>
             </Link>
-
-            <motion.a
-              href="#learn-more"
-              className="flex items-center justify-center sm:justify-start gap-2 text-white font-semibold uppercase tracking-wider text-sm md:text-base px-6 md:px-8 py-3 md:py-4 w-full sm:w-auto"
-              whileHover={{ x: 4 }}
-            >
-              Learn More
-              <motion.span
-                className="inline-block"
-                whileHover={{ x: 3 }}
-              >
-                <ArrowRight size={18} />
-              </motion.span>
-            </motion.a>
           </motion.div>
         </AnimatePresence>
 

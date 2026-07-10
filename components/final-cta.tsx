@@ -80,17 +80,6 @@ export default function FinalCTA() {
           </Link>
         </motion.div>
 
-        {/* Trust Statement */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-12 md:mt-16 text-white/60 text-sm md:text-base"
-        >
-          ✓ No spam • ✓ No hidden fees • ✓ Instant quotes • ✓ Cancel anytime
-        </motion.p>
-
         {/* Animated Divider Bottom */}
         <motion.div
           initial={{ scaleX: 0 }}
