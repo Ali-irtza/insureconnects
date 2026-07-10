@@ -44,15 +44,15 @@ function FAQItem({ item, index }: { item: typeof faqs[0]; index: number }) {
     >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex items-center justify-between gap-4 hover:bg-white/50 transition-colors duration-200"
+        className="w-full py-6 px-6 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors duration-200"
       >
-        <h3 className="text-left text-lg md:text-xl font-semibold text-[#14213D]">
+        <h3 className="flex-1 text-left text-lg md:text-xl font-semibold text-[#14213D]">
           {item.question}
         </h3>
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3 }}
-          className="flex-shrink-0"
+          className="flex-shrink-0 ml-4"
         >
           <ChevronDown className="w-6 h-6 text-[#B8862B]" />
         </motion.div>
@@ -67,7 +67,7 @@ function FAQItem({ item, index }: { item: typeof faqs[0]; index: number }) {
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <p className="pb-6 pr-12 text-[#5B6472] leading-relaxed">
+            <p className="px-6 pb-6 text-[#5B6472] leading-relaxed text-base md:text-lg">
               {item.answer}
             </p>
           </motion.div>
@@ -87,13 +87,13 @@ export default function FAQSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="mb-16 md:mb-24 text-center"
+          className="mb-16 md:mb-24"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#14213D] mb-4 md:mb-6">
             Frequently Asked Questions
           </h2>
           <p className="text-lg md:text-xl text-[#5B6472]">
-            Got questions? We have answers. Can&apos;t find what you&apos;re looking for? Contact our support team.
+            Find answers to common questions about our insurance products and services.
           </p>
         </motion.div>
 
@@ -103,25 +103,6 @@ export default function FAQSection() {
             <FAQItem key={index} item={faq} index={index} />
           ))}
         </div>
-
-        {/* Contact Suggestion */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12 text-center"
-        >
-          <p className="text-[#5B6472] text-base md:text-lg mb-4">
-            Still have questions?
-          </p>
-          <a
-            href="mailto:support@insureconnects.com"
-            className="inline-block px-8 py-3 md:py-4 bg-[#4FA8D8] text-white font-semibold uppercase tracking-wider rounded-lg hover:bg-opacity-90 transition-all duration-300"
-          >
-            Contact Our Team
-          </a>
-        </motion.div>
       </div>
     </section>
   )

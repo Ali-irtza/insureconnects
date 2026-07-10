@@ -4,7 +4,6 @@ import HowItWorks from '@/components/how-it-works'
 import StatsStrip from '@/components/stats-strip'
 import InsuranceCards from '@/components/insurance-cards'
 import Testimonials from '@/components/testimonials'
-import TrustSection from '@/components/trust-section'
 import FAQSection from '@/components/faq-section'
 import FinalCTA from '@/components/final-cta'
 import Footer from '@/components/footer'
@@ -18,7 +17,6 @@ export default function Page() {
       <StatsStrip />
       <InsuranceCards />
       <Testimonials />
-      <TrustSection />
       <FAQSection />
       <FinalCTA />
       <Footer />
