@@ -78,7 +78,7 @@ export default function HowItWorks() {
                 className={`flex ${step.position === 'left' ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 md:gap-12 items-start md:items-center`}
               >
                 {/* Content */}
-                <div className={`flex-1 ${step.position === 'left' ? 'md:text-right' : 'md:text-left'}`}>
+                <div className={`flex-1 ${step.position === 'left' ? 'md:text-left' : 'md:text-right'}`}>
                   <h3 className="text-2xl md:text-3xl font-bold text-[#14213D] mb-3">
                     {step.title}
                   </h3>
