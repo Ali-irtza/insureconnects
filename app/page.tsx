@@ -6,6 +6,7 @@ import InsuranceCards from '@/components/insurance-cards'
 import Testimonials from '@/components/testimonials'
 import FAQSection from '@/components/faq-section'
 import FinalCTA from '@/components/final-cta'
+import ContactSection from '@/components/contact-section'
 import Footer from '@/components/footer'
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
       <Testimonials />
       <FAQSection />
       <FinalCTA />
+      <ContactSection />
       <Footer />
     </main>
   )

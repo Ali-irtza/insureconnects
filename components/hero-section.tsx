@@ -96,7 +96,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       {/* Content Container */}
-      <div className="relative h-[85vh] md:h-screen flex flex-col items-start justify-center px-4 sm:px-6 lg:px-12 max-w-2xl">
+      <div className="relative h-[85vh] md:h-screen flex flex-col items-start justify-start pt-32 md:pt-40 px-4 sm:px-6 lg:px-12 max-w-2xl">
         {/* Tab Switcher */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}

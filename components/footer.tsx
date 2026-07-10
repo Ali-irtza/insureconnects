@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin } from 'lucide-react'
 
 const footerLinks = {
   Product: [
@@ -52,20 +51,6 @@ export default function Footer() {
               <p className="text-white/70 text-sm mb-6 leading-relaxed">
                 Protect what matters. Get insured with confidence.
               </p>
-              <div className="space-y-3 text-sm">
-                <div className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
-                  <Phone size={16} />
-                  <a href="tel:+18885550123">1-888-555-0123</a>
-                </div>
-                <div className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
-                  <Mail size={16} />
-                  <a href="mailto:support@insureconnects.com">support@insureconnects.com</a>
-                </div>
-                <div className="flex items-start gap-2 text-white/70">
-                  <MapPin size={16} className="mt-0.5 flex-shrink-0" />
-                  <span>123 Insurance Lane<br />San Francisco, CA 94102</span>
-                </div>
-              </div>
             </motion.div>
 
             {/* Link Columns */}
