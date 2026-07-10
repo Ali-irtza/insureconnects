@@ -46,7 +46,7 @@ export default function Header() {
   return (
     <motion.header
       animate={{
-        backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.95)' : 'white',
+        backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 1)',
         backdropFilter: isScrolled ? 'blur(10px)' : 'blur(0px)',
       }}
       transition={{ duration: 0.3 }}
@@ -82,7 +82,7 @@ export default function Header() {
 
         {/* Desktop CTA Button with Dropdown */}
         <div className="hidden md:block relative" ref={dropdownRef}>
-          <motion.button
+          <button
             onClick={() => setIsQuoteDropdownOpen(!isQuoteDropdownOpen)}
             className="px-6 py-2.5 bg-white border-2 border-[#B8862B] text-[#B8862B] font-semibold text-sm rounded-lg transition-all duration-200 flex items-center gap-2 hover:bg-gradient-to-r hover:from-[#B8862B] hover:to-[#9A6F1F] hover:text-white hover:shadow-md hover:border-[#9A6F1F]"
           >
@@ -93,7 +93,7 @@ export default function Header() {
             >
               <ChevronDown size={16} />
             </motion.div>
-          </motion.button>
+          </button>
 
           {/* Dropdown Menu */}
           <AnimatePresence>
