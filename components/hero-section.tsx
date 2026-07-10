@@ -220,7 +220,7 @@ export default function HeroSection() {
         </AnimatePresence>
 
         {/* Progress Indicator - Desktop */}
-        <div className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col gap-6">
+        <div className="hidden md:flex absolute right-12 top-1/2 -translate-y-1/2 flex-col gap-6">
           {(['home', 'auto'] as const).map((dot, index) => {
             const circumference = 2 * Math.PI * 14
             const offset = circumference * (1 - progress / 100)
