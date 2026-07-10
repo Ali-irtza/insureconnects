@@ -58,7 +58,7 @@ export default function InsuranceCards() {
   }
 
   return (
-    <section className="bg-white py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+    <section id="insurance-cards" className="bg-white py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

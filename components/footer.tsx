@@ -10,6 +10,7 @@ const footerLinks = {
     { label: 'Get Quote', href: '/#' },
   ],
   Legal: [
+    { label: 'About Us', href: '#about' },
     { label: 'Privacy Policy', href: '#privacy' },
     { label: 'Terms of Service', href: '#terms' },
   ],
@@ -34,8 +35,11 @@ export default function Footer() {
               <div className="text-2xl font-bold text-[#B8862B] mb-4">
                 IC
               </div>
-              <p className="text-white/70 text-sm mb-6 leading-relaxed">
-                Protect what matters. Get insured with confidence.
+              <p className="text-white/70 text-sm mb-4 leading-relaxed">
+                Protect what matters most.
+              </p>
+              <p className="text-white/70 text-xs leading-relaxed">
+                InsureConnects connects you with verified insurance agents who provide personalized quotes and expert guidance. Get insured with confidence and peace of mind.
               </p>
             </motion.div>
 

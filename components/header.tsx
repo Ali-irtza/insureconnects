@@ -19,10 +19,10 @@ export default function Header() {
   }, [])
 
   const navLinks = [
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Home Insurance', href: '#home-insurance' },
-    { label: 'Auto Insurance', href: '#auto-insurance' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'How It Works', href: '#how-it-works-section' },
+    { label: 'Our Coverage', href: '#insurance-cards' },
+    { label: 'Contact Us', href: '#contact-section' },
+    { label: 'FAQ', href: '#faq-section' },
   ]
 
   return (

@@ -79,7 +79,7 @@ function FAQItem({ item, index }: { item: typeof faqs[0]; index: number }) {
 
 export default function FAQSection() {
   return (
-    <section className="bg-[#FAF9F6] py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+    <section id="faq-section" className="bg-[#FAF9F6] py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <motion.div

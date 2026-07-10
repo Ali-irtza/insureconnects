@@ -1,11 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 
 export default function ContactSection() {
   return (
-    <section className="w-full bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+    <section id="contact-section" className="w-full bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -18,13 +18,16 @@ export default function ContactSection() {
           <h2 className="text-4xl md:text-5xl font-bold text-[#14213D] mb-4">
             Get in Touch
           </h2>
-          <p className="text-lg text-[#5B6472]">
-            Have questions? We&apos;re here to help.
+          <p className="text-lg text-[#5B6472] mb-6">
+            Connect with our verified insurance agents who are ready to help you find the perfect coverage for your needs.
+          </p>
+          <p className="text-base md:text-lg text-[#5B6472] max-w-2xl mx-auto">
+            Our team of experienced agents will guide you through every step of the process, ensuring you get personalized quotes and recommendations tailored to your situation. Get in touch today and discover how we can protect what matters most to you.
           </p>
         </motion.div>
 
         {/* Contact Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Phone */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -67,24 +70,7 @@ export default function ContactSection() {
             </a>
           </motion.div>
 
-          {/* Address */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-col items-center text-center"
-          >
-            <div className="w-16 h-16 rounded-full bg-[#14213D]/10 flex items-center justify-center mb-6">
-              <MapPin className="w-8 h-8 text-[#14213D]" />
-            </div>
-            <h3 className="text-xl font-bold text-[#14213D] mb-2">Address</h3>
-            <p className="text-[#5B6472] mb-3">Visit us</p>
-            <p className="text-lg font-semibold text-[#14213D]">
-              123 Insurance Lane<br />
-              San Francisco, CA 94102
-            </p>
-          </motion.div>
+
         </div>
       </div>
     </section>

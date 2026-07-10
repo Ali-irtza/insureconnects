@@ -47,7 +47,7 @@ const itemVariants = {
 
 export default function HowItWorks() {
   return (
-    <section className="w-full bg-white py-24 md:py-32 px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works-section" className="w-full bg-white py-24 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
