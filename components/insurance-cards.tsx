@@ -12,9 +12,9 @@ const insuranceTypes = [
     accentColor: '#B8862B',
     buttonBg: '#B8862B',
     coverage: [
-      'Dwelling protection up to your home\'s full value',
-      'Personal property coverage for your belongings',
-      'Liability protection for accidents on your property',
+      'Get matched with licensed agents in your area',
+      'Compare personalized quotes, no obligation',
+      'A dedicated agent contacts you within 24 hours',
     ],
     cta: 'Get Home Quote',
     link: '/quote/home',
@@ -26,9 +26,9 @@ const insuranceTypes = [
     accentColor: '#4FA8D8',
     buttonBg: '#4FA8D8',
     coverage: [
-      'Collision and comprehensive coverage included',
-      'Liability protection for accidents you cause',
-      '24/7 roadside assistance and claims support',
+      'Get matched with licensed agents in your area',
+      'Compare rates for the coverage you need',
+      'A dedicated agent contacts you within 24 hours',
     ],
     cta: 'Get Auto Quote',
     link: '/quote/auto',
@@ -103,8 +103,8 @@ export default function InsuranceCards() {
                 {/* Content */}
                 <div className="p-8 md:p-10">
                   {/* Icon */}
-                  <div className="mb-6 inline-flex items-center justify-center w-14 h-14 rounded-lg bg-opacity-10" style={{ backgroundColor: plan.accentColor }}>
-                    <Icon className="w-7 h-7" style={{ color: plan.accentColor }} />
+                  <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-lg" style={{ backgroundColor: plan.accentColor }}>
+                    <Icon className="w-8 h-8 text-white" />
                   </div>
 
                   {/* Title */}
