@@ -10,9 +10,9 @@ const footerLinks = {
     { label: 'Get Quote', href: '/#' },
   ],
   Legal: [
-    { label: 'About Us', href: '#about' },
-    { label: 'Privacy Policy', href: '#privacy' },
-    { label: 'Terms of Service', href: '#terms' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms of Service', href: '/terms-and-conditions' },
   ],
 }
 
