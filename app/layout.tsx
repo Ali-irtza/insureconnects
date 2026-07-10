@@ -1,6 +1,13 @@
 import { Analytics } from '@vercel/analytics/next'
+import { IBM_Plex_Mono } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+
+const ibmPlexMono = IBM_Plex_Mono({ 
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-ibm-plex-mono'
+})
 
 export const metadata: Metadata = {
   title: 'v0 App',
@@ -39,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={ibmPlexMono.variable}>
       <head>
         <link
           rel="preload"
