@@ -11,10 +11,11 @@ export default function HomeQuoteStep1({ formData, setFormData }: Step1Props) {
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-semibold text-[#14213D] mb-2">
+        <label htmlFor="propertyType" className="block text-sm font-semibold text-[#14213D] mb-2">
           Property Type
         </label>
         <select
+          id="propertyType"
           value={formData.propertyType || ''}
           onChange={(e) =>
             setFormData({ ...formData, propertyType: e.target.value })
@@ -30,10 +31,11 @@ export default function HomeQuoteStep1({ formData, setFormData }: Step1Props) {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-[#14213D] mb-2">
+        <label htmlFor="yearBuilt" className="block text-sm font-semibold text-[#14213D] mb-2">
           Year Built
         </label>
         <input
+          id="yearBuilt"
           type="number"
           value={formData.yearBuilt || ''}
           onChange={(e) =>
@@ -45,10 +47,11 @@ export default function HomeQuoteStep1({ formData, setFormData }: Step1Props) {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-[#14213D] mb-2">
+        <label htmlFor="squareFootage" className="block text-sm font-semibold text-[#14213D] mb-2">
           Square Footage
         </label>
         <input
+          id="squareFootage"
           type="number"
           value={formData.squareFootage || ''}
           onChange={(e) =>

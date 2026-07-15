@@ -9,8 +9,9 @@ const insuranceTypes = [
     id: 'home',
     title: 'Home Insurance',
     icon: Home,
-    accentColor: '#B8862B',
-    buttonBg: '#B8862B',
+    accentClass: 'bg-[#B8862B]',
+    iconClass: 'text-[#B8862B]',
+    buttonClass: 'bg-[#B8862B]',
     coverage: [
       'Get matched with licensed agents in your area',
       'Compare personalized quotes, no obligation',
@@ -23,8 +24,9 @@ const insuranceTypes = [
     id: 'auto',
     title: 'Auto Insurance',
     icon: Car,
-    accentColor: '#6B7280',
-    buttonBg: '#6B7280',
+    accentClass: 'bg-[#6B7280]',
+    iconClass: 'text-[#6B7280]',
+    buttonClass: 'bg-[#6B7280]',
     coverage: [
       'Get matched with licensed agents in your area',
       'Compare rates for the coverage you need',
@@ -96,14 +98,13 @@ export default function InsuranceCards() {
               >
                 {/* Top Accent Border */}
                 <div
-                  className="h-1 w-full"
-                  style={{ backgroundColor: plan.accentColor }}
+                  className={`h-1 w-full ${plan.accentClass}`}
                 />
 
                 {/* Content */}
                 <div className="p-8 md:p-10">
                   {/* Icon */}
-                  <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-lg" style={{ backgroundColor: plan.accentColor }}>
+                  <div className={`mb-6 inline-flex items-center justify-center w-16 h-16 rounded-lg ${plan.accentClass}`}>
                     <Icon className="w-8 h-8 text-white" />
                   </div>
 
@@ -116,7 +117,7 @@ export default function InsuranceCards() {
                   <div className="mb-8 space-y-3">
                     {plan.coverage.map((item, idx) => (
                       <div key={idx} className="flex gap-3 items-start">
-                        <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: plan.accentColor }} />
+                        <Check className={`w-5 h-5 flex-shrink-0 mt-0.5 ${plan.iconClass}`} />
                         <p className="text-[#5B6472] leading-relaxed">
                           {item}
                         </p>
@@ -129,8 +130,7 @@ export default function InsuranceCards() {
                     <motion.button
                       whileHover={{ y: -2 }}
                       whileTap={{ y: 0 }}
-                      className="w-full py-3 md:py-4 px-6 font-bold uppercase tracking-wider text-sm md:text-base rounded-lg text-white transition-all duration-300"
-                      style={{ backgroundColor: plan.buttonBg }}
+                      className={`w-full py-3 md:py-4 px-6 font-bold uppercase tracking-wider text-sm md:text-base rounded-lg text-white transition-all duration-300 ${plan.buttonClass}`}
                     >
                       {plan.cta}
                     </motion.button>
